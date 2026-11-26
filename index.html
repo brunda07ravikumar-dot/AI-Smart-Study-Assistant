@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMate – AI Smart Study Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login and sign-up screen -->
+  <div class="auth" id="auth">
+    <div class="auth-art">
+      <div class="brand"><i>🎓</i> StudyMate</div>
+      <h1>Study smarter, not longer.</h1>
+      <p>Your personal study space for notes, explanations, quizzes and study plans.</p>
+      <ul>
+        <li>Turn long notes into short summaries</li>
+        <li>Understand topics in simple English</li>
+        <li>Practise with questions made from your notes</li>
+      </ul>
+    </div>
+
+    <form class="auth-card" id="authForm" novalidate>
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button type="button" data-mode="login" class="on">Log in</button>
+        <button type="button" data-mode="signup">Sign up</button>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Log in to continue studying.</p>
+
+      <label class="su" for="aName">Full name</label>
+      <input class="su" id="aName" type="text" autocomplete="name" placeholder="Enter your full name">
+
+      <label for="aEmail">Email</label>
+      <input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+      <label for="aPass">Password</label>
+      <input id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+
+      <div class="err" id="authErr" role="alert"></div>
+      <button class="btn" id="authBtn" type="submit">Log in</button>
+      <p class="hint">Demo account system: accounts are stored in this browser only. Do not use a real or reused password.</p>
+    </form>
+  </div>
+
+  <!-- App sidebar -->
+  <aside class="side">
+    <div class="brand"><i>🎓</i> StudyMate</div>
+    <nav class="nav" id="nav">
+      <button data-go="dashboard" class="on">🏠 Dashboard</button>
+      <button data-go="notes">📝 Notes & Summary</button>
+      <button data-go="explain">💡 Topic Explainer</button>
+      <button data-go="quiz">🧩 Quiz Generator</button>
+      <button data-go="questions">❓ Important Questions</button>
+      <button data-go="planner">📅 Study Planner</button>
+      <div class="sep"></div>
+      <button id="logout" type="button">🚪 Log out</button>
+    </nav>
+    <div class="tip"><b>StudyMate</b>Use the tools to organise your study time and practise regularly.</div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="search">
+        <span>🔍</span>
+        <input id="search" type="search" placeholder="Search tools..." aria-label="Search tools">
+      </div>
+      <button class="profile" id="profile" type="button" title="Your account">
+        <span class="nm" id="pname">Student</span><span class="avatar" id="pav">S</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- Dashboard -->
+      <section class="view on" id="dashboard">
+        <div class="hero">
+          <div>
+            <h1 id="hello">Welcome, Student!</h1>
+            <p>Choose a study tool below. Small, focused study sessions can make learning easier.</p>
+          </div>
+          <div class="focus">
+            <small>Focus session</small>
+            <div class="t" id="clock">25:00</div>
+            <div class="row">
+              <button id="fgo" type="button">Start</button>
+              <button id="frs" class="ghost" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <h2>Your study tools</h2>
+        <div class="grid" id="cards">
+          <button class="tool" data-go="notes" data-k="notes summary upload">
+            <span class="ic">📝</span><b>Notes & Summary</b><span>Save notes and create a short summary.</span>
+          </button>
+          <button class="tool" data-go="explain" data-k="explain topic simple">
+            <span class="ic">💡</span><b>Topic Explainer</b><span>Break a difficult topic into simple points.</span>
+          </button>
+          <button class="tool" data-go="quiz" data-k="quiz practice questions">
+            <span class="ic">🧩</span><b>Quiz Generator</b><span>Practise multiple-choice questions.</span>
+          </button>
+          <button class="tool" data-go="questions" data-k="important exam questions">
+            <span class="ic">❓</span><b>Important Questions</b><span>Prepare short and long-answer questions.</span>
+          </button>
+          <button class="tool" data-go="planner" data-k="study planner timetable">
+            <span class="ic">📅</span><b>Study Planner</b><span>Make a simple timetable for your subjects.</span>
+          </button>
+        </div>
+
+        <h2>Your activity</h2>
+        <div class="stats">
+          <div class="stat"><b id="s1">0</b> summaries created</div>
+          <div class="stat"><b id="s2">0</b> quizzes completed</div>
+          <div class="stat"><b id="s3">0</b> study plans created</div>
+        </div>
+        <p class="note">Note: This version uses built-in demo logic. It does not yet send requests to a real AI service.</p>
+      </section>
+
+      <!-- Notes -->
+      <section class="view" id="notes">
+        <h1>Notes & Summary</h1>
+        <p class="sub">Paste your notes or upload a plain text file, then create a short summary.</p>
+        <div class="split">
+          <div class="panel">
+            <div class="drop" id="drop" tabindex="0" role="button">
+              <b>＋ Upload a notes file</b><br><small>Click here or drag a .txt or .md file</small>
+            </div>
+            <input id="file" type="file" accept=".txt,.md,text/plain" hidden>
+            <label for="sumIn">Your notes</label>
+            <textarea id="sumIn" placeholder="Paste your class notes here..."></textarea>
+            <label for="sumLen">Summary length</label>
+            <select id="sumLen">
+              <option value="3">Short</option>
+              <option value="5" selected>Medium</option>
+              <option value="8">Detailed</option>
+            </select>
+            <div class="btns">
+              <button class="btn" id="sumGo" type="button">Create summary</button>
+              <button class="btn alt" data-sample="sumIn" type="button">Try sample notes</button>
+            </div>
+          </div>
+          <div class="panel out" id="sumOut"><div class="empty">Your summary will appear here.</div></div>
+        </div>
+      </section>
+
+      <!-- Explainer -->
+      <section class="view" id="explain">
+        <h1>AI Topic Explainer</h1>
+        <p class="sub">Enter a topic and get a beginner-friendly explanation.</p>
+        <div class="split">
+          <div class="panel">
+            <label for="exIn">Enter a topic</label>
+            <input id="exIn" type="text" placeholder="e.g. Photosynthesis">
+            <div class="chips" id="exChips">
+              <button class="chip" type="button">Photosynthesis</button>
+              <button class="chip" type="button">Gravity</button>
+              <button class="chip" type="button">Artificial intelligence</button>
+              <button class="chip" type="button">Inflation</button>
+            </div>
+            <div class="btns"><button class="btn" id="exGo" type="button">Explain topic</button></div>
+          </div>
+          <div class="panel out" id="exOut"><div class="empty">Your explanation will appear here.</div></div>
+        </div>
+      </section>
+
+      <!-- Quiz -->
+      <section class="view" id="quiz">
+        <h1>Quiz Generator</h1>
+        <p class="sub">Paste notes to create a practice quiz from the text.</p>
+        <div class="panel">
+          <label for="qzIn">Study notes (at least a few sentences)</label>
+          <textarea id="qzIn" placeholder="Paste your notes here..."></textarea>
+          <div class="two">
+            <div><label for="qzN">Number of questions</label>
+              <select id="qzN"><option>3</option><option selected>5</option><option>8</option></select>
+            </div>
+            <div class="btns" style="align-items:end"><button class="btn" id="qzGo" type="button">Generate quiz</button><button class="btn alt" data-sample="qzIn" type="button">Use sample</button></div>
+          </div>
+        </div>
+        <div class="panel out" id="qzOut" style="margin-top:20px"><div class="empty">Your quiz will appear here.</div></div>
+        <div class="score" id="qzScore" style="margin-top:14px"></div>
+      </section>
+
+      <!-- Important questions -->
+      <section class="view" id="questions">
+        <h1>Important Questions</h1>
+        <p class="sub">Generate practice questions from your notes or a list of topics.</p>
+        <div class="split">
+          <div class="panel">
+            <label for="iqIn">Enter notes or topics (separate topics with commas)</label>
+            <textarea id="iqIn" placeholder="e.g. Stack, Queue, Linked List"></textarea>
+            <div class="btns"><button class="btn" id="iqGo" type="button">Generate questions</button><button class="btn alt" data-sample="iqIn" type="button">Use sample</button></div>
+          </div>
+          <div class="panel out" id="iqOut"><div class="empty">Your questions will appear here.</div></div>
+        </div>
+      </section>
+
+      <!-- Planner -->
+      <section class="view" id="planner">
+        <h1>Study Planner</h1>
+        <p class="sub">Create a simple study timetable for the next few days.</p>
+        <div class="split">
+          <div class="panel">
+            <label for="plSub">Subjects and priority (example: Java:3, DSA:2, Maths:1)</label>
+            <input id="plSub" type="text" placeholder="Java:3, DSA:2, Maths:1">
+            <div class="two">
+              <div><label for="plH">Study hours per day</label><input id="plH" type="number" min="1" max="8" value="3"></div>
+              <div><label for="plD">Number of days</label><input id="plD" type="number" min="1" max="14" value="5"></div>
+            </div>
+            <label for="plT">Start time</label>
+            <input id="plT" type="time" value="17:00">
+            <div class="btns"><button class="btn" id="plGo" type="button">Create study plan</button></div>
+          </div>
+          <div class="panel out" id="plOut"><div class="empty">Your timetable will appear here.</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
